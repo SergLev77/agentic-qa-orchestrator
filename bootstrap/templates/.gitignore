@@ -1,0 +1,9 @@
+# Secrets and local data - never commit
+.secrets/
+.env
+*.local
+
+# Working artifacts
+features/**/evidence/
+**/__pycache__/
+*.pyc
