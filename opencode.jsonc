@@ -1,0 +1,87 @@
+{
+  // Portable example config for OpenCode. Copy to ~/.config/opencode/opencode.jsonc
+  // and replace every <PLACEHOLDER>. See docs/onboarding.md.
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "main",
+  "plugin": ["./plugin/task-memory"],
+  "agents": {
+    // Building code is out of scope for this QA orchestrator; keep it disabled.
+    "build": { "disabled": true }
+  },
+  "provider": {
+    "example": {
+      "name": "ExampleProvider",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        // Point this at your own OpenAI-compatible LLM proxy.
+        "baseURL": "https://llm-proxy.example.internal"
+      },
+      "models": {
+        "coding-medium": { "name": "coding-medium" },
+        "local-coding-medium": { "name": "local-coding-medium" },
+        "local-vision": {
+          "name": "local-vision",
+          "attachment": true,
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "options": {
+            "chat_template_kwargs": { "enable_thinking": false }
+          }
+        },
+        "coding-large": { "name": "coding-large" }
+      }
+    }
+  },
+  "permission": {
+    "bash": {
+      // Default allow, but ask/deny on dangerous patterns. Tune to your env.
+      "*": "allow",
+      "*prod*": "ask",
+      "*--context*prod*": "deny",
+      "*kubectl*prod*": "deny",
+      "*prod*kubectl*": "deny",
+      "*k8s-remediate*": "ask",
+      "*k8s-apply*": "ask",
+      "*rm -rf*": "ask"
+    },
+    "external_directory": {
+      // Keep the agent inside this project by default.
+      "*": "ask",
+      "~/projects/*": "allow",
+      "~/projects/**": "allow"
+    }
+  },
+  "tool_output": {
+    "max_lines": 2000,
+    "max_bytes": 200000
+  },
+  "compaction": {
+    "auto": true,
+    "preserve_recent_tokens": 8000,
+    "reserved": 16000
+  },
+  "mcp": {
+    // Local MCP server example (a browser driver).
+    "browse": {
+      "type": "local",
+      "command": ["~/bin/browse", "mcp"],
+      "cwd": "~",
+      "pool": true,
+      "environment": {
+        "OPENCODE_BROWSER_RUNTIME": "auto-update"
+      }
+    },
+    // Remote (HTTP) MCP server example. Reads its token from an env var,
+    // never from this committed file.
+    "remote-mcp": {
+      "type": "remote",
+      "url": "https://mcp.example.internal/mcp",
+      "enabled": false,
+      "headers": {
+        "Authorization": "Bearer {env:EXAMPLE_TOKEN}"
+      }
+    }
+  }
+}
