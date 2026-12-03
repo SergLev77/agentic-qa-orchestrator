@@ -86,7 +86,8 @@ One Markdown source, several routes. Pick your harness and follow its setup.
 |---|---|---|---|
 | OpenCode | copy `AGENTS.md`, `opencode.jsonc`, `agent/`, `skills/`, `command/`, `plugin/` into `~/.config/opencode/` (or point this folder as the config) | native agents, skills, commands, plugin; MCP from `opencode.jsonc` | native format only |
 | OpenAI-compatible LLM (DeepSeek, local proxy) | `python examples/harness/agent.py` | the same Markdown layer with a tool loop; tool names mirror OpenCode | no MCP servers; use `bash`/`webfetch` and direct HTTP |
-| Codex CLI / Cursor / GitHub Copilot | not automated yet; see `docs/portability.md` | agents/skills mapped by hand or via a thin adapter | no generator bundled yet |
+| Codex CLI | `python examples/generators/codex/generate.py --out <dir>` | native `.codex/agents/*.toml`, `.agents/skills`, `AGENTS.md` | model IDs and MCP configured per your account |
+| Cursor / GitHub Copilot | not automated yet; see `docs/portability.md` | agents/skills mapped by hand or via a thin adapter | no generator bundled yet |
 
 ## Portability: any agentic LLM
 
