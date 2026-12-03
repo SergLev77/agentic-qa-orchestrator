@@ -1,0 +1,21 @@
+# secrets and local overrides
+.env
+.env.*
+!examples/harness/.env.example
+.secrets/
+**/secret*
+**/*.token
+*.token
+*credentials*
+*.key
+*.pem
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# runtime / local state
+runs/
+features/private/
+*.log
